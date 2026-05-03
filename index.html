@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inglês do Zero — Do Bloqueio à Fluência</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F0F7F2;
+    --dark: #0B1F14;
+    --warm: #0F2D1C;
+    --accent: #1A8C4E;
+    --accent-light: #28C76A;
+    --gold: #A8E063;
+    --muted: #5A7A65;
+    --card-bg: #F7FDF9;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 40px 60px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(200,82,26,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(212,168,67,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 88px);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--cream);
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent-light);
+  }
+
+  .hero-subtitle-line {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 3vw, 32px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .hero-desc {
+    max-width: 560px;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: rgba(245,240,232,0.75);
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .hero-desc strong {
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  .cta-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1s;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 20px 48px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-light);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(200,82,26,0.4);
+  }
+
+  .btn-primary:hover::after { opacity: 1; }
+
+  .price-note {
+    font-size: 13px;
+    color: rgba(245,240,232,0.45);
+    font-weight: 300;
+  }
+
+  .price-note strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* DIAGONAL DIVIDER */
+  .divider-diagonal {
+    height: 80px;
+    background: var(--dark);
+    clip-path: polygon(0 0, 100% 0, 100% 30%, 0 100%);
+    margin-bottom: -2px;
+  }
+
+  /* PAIN SECTION */
+  .pain-section {
+    background: var(--cream);
+    padding: 100px 40px;
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--warm);
+    max-width: 700px;
+    margin-bottom: 48px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    max-width: 1000px;
+  }
+
+  .pain-card {
+    background: var(--warm);
+    color: var(--cream);
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+
+  .pain-card:hover { transform: translateY(-4px); }
+
+  .pain-card::before {
+    content: attr(data-num);
+    position: absolute;
+    top: -10px; right: 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    font-weight: 900;
+    color: rgba(200,82,26,0.12);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .pain-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    font-weight: 300;
+    color: rgba(245,240,232,0.85);
+  }
+
+  .pain-card p strong {
+    color: var(--cream);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+
+  /* TRUTH SECTION */
+  .truth-section {
+    background: var(--accent);
+    padding: 80px 40px;
+    text-align: center;
+  }
+
+  .truth-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 42px);
+    font-weight: 700;
+    font-style: italic;
+    color: white;
+    max-width: 800px;
+    margin: 0 auto 20px;
+    line-height: 1.35;
+  }
+
+  .truth-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 300;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* WHAT YOU GET */
+  .offer-section {
+    background: var(--card-bg);
+    padding: 100px 40px;
+  }
+
+  .offer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    max-width: 1000px;
+    margin-top: 56px;
+  }
+
+  .offer-card {
+    border: 1px solid rgba(26,20,16,0.08);
+    padding: 40px 32px;
+    background: white;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .offer-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 40px rgba(200,82,26,0.1);
+    transform: translateY(-4px);
+  }
+
+  .offer-icon {
+    font-size: 32px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .offer-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--warm);
+    margin-bottom: 12px;
+  }
+
+  .offer-card p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-section {
+    background: var(--dark);
+    padding: 100px 40px;
+  }
+
+  .testimonials-section .section-title {
+    color: var(--cream);
+  }
+
+  .testimonials-section .section-title em {
+    color: var(--gold);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin-top: 56px;
+  }
+
+  .testimonial-card {
+    background: rgba(245,240,232,0.05);
+    border: 1px solid rgba(245,240,232,0.08);
+    padding: 36px 32px;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .testimonial-card:hover {
+    background: rgba(245,240,232,0.08);
+    border-color: rgba(200,82,26,0.3);
+  }
+
+  .testimonial-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: var(--accent);
+    opacity: 0.3;
+    position: absolute;
+    top: 8px; left: 24px;
+    line-height: 1;
+  }
+
+  .testimonial-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.8);
+    font-weight: 300;
+    margin-bottom: 24px;
+    padding-top: 24px;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .author-info span {
+    display: block;
+  }
+
+  .author-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cream);
+  }
+
+  .author-role {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  /* PRICING */
+  .pricing-section {
+    background: var(--cream);
+    padding: 100px 40px;
+    text-align: center;
+  }
+
+  .price-box {
+    max-width: 480px;
+    margin: 56px auto 0;
+    background: var(--warm);
+    padding: 56px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .price-box::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(200,82,26,0.2) 0%, transparent 70%);
+  }
+
+  .price-tag {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .price-tag sup {
+    font-size: 28px;
+    vertical-align: super;
+  }
+
+  .price-period {
+    font-size: 13px;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+
+  .price-includes {
+    list-style: none;
+    margin-bottom: 40px;
+    text-align: left;
+  }
+
+  .price-includes li {
+    font-size: 14px;
+    color: rgba(245,240,232,0.8);
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(245,240,232,0.08);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 300;
+  }
+
+  .price-includes li::before {
+    content: '✓';
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .guarantee {
+    font-size: 12px;
+    color: rgba(245,240,232,0.4);
+    margin-top: 20px;
+    font-weight: 300;
+  }
+
+  /* FAQ */
+  .faq-section {
+    background: var(--card-bg);
+    padding: 100px 40px;
+  }
+
+  .faq-list {
+    max-width: 700px;
+    margin-top: 56px;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(26,20,16,0.1);
+    padding: 28px 0;
+    cursor: pointer;
+  }
+
+  .faq-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--warm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .faq-question::after {
+    content: '+';
+    font-size: 24px;
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+
+  .faq-item.open .faq-question::after {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+    font-weight: 300;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+
+  .faq-item.open .faq-answer {
+    max-height: 200px;
+    padding-top: 16px;
+  }
+
+  /* FINAL CTA */
+  .final-cta {
+    background: var(--accent);
+    padding: 100px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta::before {
+    content: 'FALA';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 280px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.06);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .final-cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 900;
+    color: white;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .final-cta p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 300;
+    max-width: 480px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .btn-white {
+    display: inline-block;
+    background: white;
+    color: var(--accent);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 20px 56px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .btn-white:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    padding: 40px;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: rgba(245,240,232,0.25);
+    font-weight: 300;
+    line-height: 2;
+  }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* STICKY NAV */
+  .sticky-nav {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--dark);
+    border: 1px solid rgba(200,82,26,0.3);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    transform: translateX(-50%) translateY(20px);
+    backdrop-filter: blur(10px);
+  }
+
+  .sticky-nav.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .sticky-nav span {
+    font-size: 13px;
+    color: rgba(245,240,232,0.7);
+    font-weight: 300;
+    white-space: nowrap;
+  }
+
+  .sticky-nav a {
+    background: var(--accent);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 24px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+
+  .sticky-nav a:hover { background: var(--accent-light); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 80px 24px 60px; }
+    .pain-section, .offer-section, .testimonials-section,
+    .pricing-section, .faq-section, .final-cta { padding: 70px 24px; }
+    .sticky-nav span { display: none; }
+    .price-box { padding: 40px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- STICKY NAV -->
+<div class="sticky-nav" id="stickyNav">
+  <span>Inglês do Zero — Do Bloqueio à Fluência</span>
+  <a href="https://pay.cakto.com.br/djyxi9z_864496">Quero começar →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Método Anti-Trava · Para quem já tentou antes</div>
+  <h1 class="hero-title">Você entende.<br>Mas na hora de<br><em>falar,</em> trava.</h1>
+  <div class="hero-subtitle-line">Isso tem explicação — e tem solução.</div>
+  <p class="hero-desc">
+    Não é falta de vocabulário. Não é falta de inteligência.<br>
+    É um <strong>bloqueio emocional</strong> que nenhum curso tradicional foi feito para resolver.<br>
+    Até agora.
+  </p>
+  <div class="cta-group">
+    <a href="https://pay.cakto.com.br/djyxi9z_864496" class="btn-primary">Quero finalmente falar inglês →</a>
+    <span class="price-note">Por apenas <strong>R$19,99</strong> · Acesso imediato</span>
+  </div>
+</section>
+
+<div class="divider-diagonal"></div>
+
+<!-- PAIN -->
+<section class="pain-section">
+  <div class="section-label">Você se reconhece aqui?</div>
+  <h2 class="section-title reveal">Você não é o problema.<br>O método é que era <em>errado.</em></h2>
+
+  <div class="pain-grid reveal">
+    <div class="pain-card" data-num="1">
+      <p><strong>Entende tudo, fala nada</strong>Assiste séries em inglês sem legenda, entende reuniões — mas quando precisa abrir a boca, o cérebro congela.</p>
+    </div>
+    <div class="pain-card" data-num="2">
+      <p><strong>Suor frio em reunião</strong>Seu chefe faz uma pergunta em inglês. Você sabe a resposta em português. Mas as palavras simplesmente não saem.</p>
+    </div>
+    <div class="pain-card" data-num="3">
+      <p><strong>Anos de curso, zero fluência</strong>Você já fez escola de idiomas, app, YouTube. Gastou dinheiro, gastou tempo — e ainda se sente no mesmo lugar.</p>
+    </div>
+    <div class="pain-card" data-num="4">
+      <p><strong>Vergonha de errar</strong>Você fica em silêncio com medo de ser julgado. Prefere parecer que não sabe a arriscar errar na frente dos outros.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRUTH -->
+<section class="truth-section">
+  <p class="truth-quote reveal">"O problema não é o seu inglês. É o que você sente quando tenta falar."</p>
+  <p class="truth-sub reveal">Medo, vergonha e bloqueio são respostas emocionais — não linguísticas. Nenhum vocabulário extra resolve isso. Só um método que foi criado especificamente pra esse problema.</p>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="offer-section">
+  <div class="section-label">O que está incluído</div>
+  <h2 class="section-title reveal">Tudo que você precisa para<br><em>destravar</em> de vez.</h2>
+
+  <div class="offer-grid reveal">
+    <div class="offer-card">
+      <span class="offer-icon">🎬</span>
+      <h3>Aulas Gravadas</h3>
+      <p>Módulos objetivos, sem enrolação. Você assiste no seu ritmo, quantas vezes precisar. Sem pressão, sem julgamento, sem sala de aula.</p>
+    </div>
+    <div class="offer-card">
+      <span class="offer-icon">👥</span>
+      <h3>Comunidade de Apoio</h3>
+      <p>Um grupo de pessoas exatamente igual a você — que também travavam e estão se destravando juntas. Sem competição, só suporte real.</p>
+    </div>
+    <div class="offer-card">
+      <span class="offer-icon">🎯</span>
+      <h3>Mentoria Individual</h3>
+      <p>Sessões diretas para trabalhar o seu bloqueio específico. Porque cada trava tem uma causa diferente — e merece uma atenção diferente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-label">Quem já destravou</div>
+  <h2 class="section-title reveal">Eles também achavam que o<br>problema era <em>deles.</em></h2>
+
+  <div class="testimonials-grid reveal">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Fiz três cursos de inglês ao longo da vida. Entendia tudo, mas travava completamente quando precisava falar. Depois de duas semanas no método, falei numa reunião com clientes estrangeiros sem suor frio pela primeira vez na vida.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">C</div>
+        <div class="author-info">
+          <span class="author-name">Camila R.</span>
+          <span class="author-role">Analista de Marketing, São Paulo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Eu tinha vergonha da minha própria voz em inglês. Achava que era burro porque todo mundo aprende e eu não. Hoje entendo que nunca foi falta de inteligência — era só o método errado. Esse curso mudou minha relação com o idioma.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">R</div>
+        <div class="author-info">
+          <span class="author-name">Rafael M.</span>
+          <span class="author-role">Desenvolvedor, Belo Horizonte</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Tenho 41 anos e achava que era tarde demais. Que meu inglês nunca ia deslanchar. A mentoria individual foi o que fez diferença — alguém que entendeu exatamente onde eu travava e me ajudou a passar por isso de verdade.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">P</div>
+        <div class="author-info">
+          <span class="author-name">Paula S.</span>
+          <span class="author-role">Gerente Financeira, Porto Alegre</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="comprar">
+  <div class="section-label">Investimento</div>
+  <h2 class="section-title reveal" style="margin: 0 auto 0; text-align:center;">Uma decisão que você<br>não vai se arrepender.</h2>
+
+  <div class="price-box reveal">
+    <div class="price-tag"><sup>R$</sup>19<span style="font-size:36px">,99</span></div>
+    <div class="price-period">pagamento único · acesso vitalício</div>
+
+    <ul class="price-includes">
+      <li>Aulas gravadas completas do método</li>
+      <li>Acesso à comunidade de alunos</li>
+      <li>Sessão de mentoria individual</li>
+      <li>Materiais de apoio e exercícios práticos</li>
+      <li>Acesso vitalício a atualizações</li>
+    </ul>
+
+    <a href="https://pay.cakto.com.br/djyxi9z_864496" class="btn-primary" style="display:block; text-align:center; padding: 20px;">Quero destravar agora →</a>
+    <p class="guarantee">🔒 Garantia de 7 dias. Se não gostar, devolvemos 100% do valor.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="section-label">Dúvidas frequentes</div>
+  <h2 class="section-title reveal">Perguntas que você<br>provavelmente tem.</h2>
+
+  <div class="faq-list reveal">
+    <div class="faq-item">
+      <div class="faq-question">Funciona para quem já tentou vários cursos?</div>
+      <div class="faq-answer">Sim — na verdade, esse método foi criado especificamente para quem já tentou e não conseguiu. O problema não é você, é que os outros cursos não foram feitos para tratar o bloqueio emocional que impede a fala.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Preciso ter algum nível de inglês para começar?</div>
+      <div class="faq-answer">Não. O método funciona desde o zero absoluto até quem já tem vocabulário mas não consegue falar. O foco é destravar — não acumular mais gramática.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Quanto tempo por dia preciso dedicar?</div>
+      <div class="faq-answer">Mínimo 20 minutos por dia. As aulas são curtas e objetivas, feitas para quem tem rotina corrida e não pode passar horas estudando.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">E se eu não gostar?</div>
+      <div class="faq-answer">Você tem 7 dias de garantia incondicional. Se por qualquer motivo não ficar satisfeito, devolvemos 100% do valor sem burocracia.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2 class="reveal">Chega de travar.<br>Você já sabe mais do que pensa.</h2>
+  <p class="reveal">A única coisa que falta é um método que entenda o que realmente te bloqueia — e te ajude a passar por isso de vez.</p>
+  <a href="https://pay.cakto.com.br/djyxi9z_864496" class="btn-white reveal">Quero começar agora por R$19,99 →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    Inglês do Zero — Do Bloqueio à Fluência<br>
+    © 2026 · Todos os direitos reservados<br>
+    Este site não é afiliado ao Facebook, Instagram ou Google.
+  </p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Sticky nav
+  const stickyNav = document.getElementById('stickyNav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 500) stickyNav.classList.add('show');
+    else stickyNav.classList.remove('show');
+  });
+
+  // FAQ toggle
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-question').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
